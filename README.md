@@ -8,6 +8,15 @@ You can run command below to install `nestjs-inertia` to your NestJS project.
 npm i nestjs-inertia
 ```
 
+### TypeScript Setup
+To enable TypeScript support for `res.inertia`, import the package once in your `main.ts`:
+
+```ts
+import 'nestjs-inertia';
+```
+
+This loads the type definitions that extend Express Response with the `inertia` property.
+
 ## Applying adapter
 Based on official NestJS documentation of their middleware, you can apply `nestjs-inertia` middleware to global or module level like below:
 
@@ -89,6 +98,31 @@ export class UserController {
   }
 }
 ```
+
+## Troubleshooting
+
+### ESLint Warning: "Unsafe member access"
+If you see an ESLint warning about unsafe member access on `res.inertia`:
+
+1. Ensure you have `@types/express` installed:
+   ```bash
+   npm i -D @types/express
+   ```
+
+2. Ensure you've imported the package in your `main.ts`:
+   ```ts
+   import 'nestjs-inertia';
+   ```
+
+3. Add to your `.eslintrc.js` (recommended):
+   ```js
+   rules: {
+     '@typescript-eslint/no-unsafe-member-access': 'off',
+     '@typescript-eslint/no-unsafe-call': 'off'
+   }
+   ```
+
+Note: This is a false positive from ESLint. TypeScript correctly recognizes the `inertia` property through module augmentation.
 
 ## Contributing
 Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.

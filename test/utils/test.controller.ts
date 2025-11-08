@@ -1,31 +1,33 @@
-import { Controller, Delete, Get, Param, Res } from '@nestjs/common';
-import { Response } from 'express';
+import { Controller, Delete, Get, Param, Res } from "@nestjs/common";
+import { Response } from "express";
 
-@Controller('users')
+@Controller("users")
 export class TestController {
-  @Get('')
+  @Get("")
   findAll(@Res() res: Response): Promise<void> {
-    return res.inertia.render('Users/AllUser', {
-      users: [{
-        id: 1,
-        name: 'John Doe'
-      }]
+    return res.inertia.render("Users/AllUser", {
+      users: [
+        {
+          id: 1,
+          name: "John Doe",
+        },
+      ],
     });
   }
 
-  @Get(':id')
-  findOne(@Param('id') id: string, @Res() res: Response): Promise<void> {
+  @Get(":id")
+  findOne(@Param("id") id: string, @Res() res: Response): Promise<void> {
     res.inertia.share({
-      isLoggedIn: true
+      isLoggedIn: true,
     });
-    return res.inertia.render('Users/DetailUser', {
+    return res.inertia.render("Users/DetailUser", {
       id: +id,
-      name: 'John Doe'
+      name: "John Doe",
     });
   }
 
-  @Delete(':id')
+  @Delete(":id")
   remove(@Res() res: Response) {
-    return res.inertia.redirect('/user');
+    return res.inertia.redirect("/user");
   }
 }
